@@ -1,0 +1,196 @@
+<vbox
+  id="zotero-deepseek-translate-prefs"
+  xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
+  xmlns:html="http://www.w3.org/1999/xhtml"
+>
+  <html:div class="ds-prefs">
+    <html:div class="ds-pref-hero">
+      <html:div class="ds-pref-hero-row">
+        <html:span class="ds-pref-hero-logo" aria-hidden="true">译</html:span>
+        <html:div>
+          <html:div class="ds-pref-hero-title">Zoteroread1.3</html:div>
+          <html:div class="ds-pref-hero-subtitle">选中即译 · 图片解读 · 影响因子 · 阅读进度</html:div>
+        </html:div>
+      </html:div>
+      <html:p class="ds-pref-lead">
+        在 Zotero 阅读器里用鼠标选中文字，译文会自动出现在右侧侧栏。默认使用
+        DeepSeek 最新模型 <html:strong>DeepSeek-V4.1 Flash</html:strong>
+        （API 模型名 <html:code>deepseek-flash</html:code>，2026-12-14 更新）。还可以在 PDF 中框选图片或图表，让 DeepSeek 直接解读；侧栏顶部会显示当前期刊的 JCR 2025 影响因子和阅读进度。文献列表会新增“阅读进度”列，并把内置影响因子填入 Ethereal Style 的“影响因子”列。
+      </html:p>
+    </html:div>
+
+    <html:section class="ds-pref-section">
+      <html:h2 class="ds-pref-heading">API 配置</html:h2>
+
+      <html:div class="ds-pref-row">
+        <html:label class="ds-pref-label" for="ds-pref-api-key">DeepSeek API Key</html:label>
+        <html:div class="ds-pref-control">
+          <html:div class="ds-pref-input-line">
+            <html:input
+              id="ds-pref-api-key"
+              class="ds-pref-input"
+              type="password"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="sk-..."
+            />
+            <html:label class="ds-pref-show-key">
+              <html:input id="ds-pref-show-key" type="checkbox" />
+              <html:span>显示</html:span>
+            </html:label>
+          </html:div>
+          <html:div class="ds-pref-help">
+            还没有 API Key？
+            <html:a
+              id="ds-pref-api-key-link"
+              href="https://platform.deepseek.com/api_keys"
+            >前往 DeepSeek 开放平台获取</html:a>
+          </html:div>
+          <html:div class="ds-pref-help">
+            此处留空时，会尝试复用 Zotero AI Assistant 中已保存的 DeepSeek API Key；填写后以本插件自己的 Key 为准。
+          </html:div>
+        </html:div>
+      </html:div>
+
+      <html:div class="ds-pref-row">
+        <html:label class="ds-pref-label" for="ds-pref-base-url">API 地址</html:label>
+        <html:div class="ds-pref-control">
+          <html:input
+            id="ds-pref-base-url"
+            class="ds-pref-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="https://api.deepseek.com"
+          />
+          <html:div class="ds-pref-help">
+            默认 <html:code>https://api.deepseek.com</html:code>，一般无需修改。也可以填写兼容 DeepSeek 接口的中转地址。
+            使用 <html:code>http://</html:code> 地址时 API Key 会明文传输，请只用于可信的本地或内网服务。
+          </html:div>
+        </html:div>
+      </html:div>
+
+      <html:div class="ds-pref-row">
+        <html:label class="ds-pref-label" for="ds-pref-model">模型</html:label>
+        <html:div class="ds-pref-control">
+          <html:select id="ds-pref-model" class="ds-pref-select">
+            <html:option value="deepseek-flash">DeepSeek-V4.1 Flash（最新版，deepseek-flash）</html:option>
+            <html:option value="deepseek-v4-pro">DeepSeek V4 Pro（旗舰版，deepseek-v4-pro）</html:option>
+          </html:select>
+          <html:div class="ds-pref-help">
+            翻译请求会关闭思考模式，以换取更快的响应速度。如需更高翻译品质，可切换到 V4 Pro。
+          </html:div>
+        </html:div>
+      </html:div>
+    </html:section>
+
+    <html:section class="ds-pref-section">
+      <html:h2 class="ds-pref-heading">默认语言</html:h2>
+
+      <html:div class="ds-pref-row">
+        <html:label class="ds-pref-label" for="ds-pref-source-lang">原文语言</html:label>
+        <html:div class="ds-pref-control">
+          <html:select id="ds-pref-source-lang" class="ds-pref-select">
+            <html:option value="auto">自动检测</html:option>
+            <html:option value="zh-CN">简体中文</html:option>
+            <html:option value="zh-TW">繁體中文</html:option>
+            <html:option value="en">English</html:option>
+            <html:option value="ja">日本語</html:option>
+            <html:option value="ko">한국어</html:option>
+            <html:option value="fr">Français</html:option>
+            <html:option value="de">Deutsch</html:option>
+            <html:option value="es">Español</html:option>
+            <html:option value="ru">Русский</html:option>
+            <html:option value="pt">Português</html:option>
+            <html:option value="it">Italiano</html:option>
+            <html:option value="ar">العربية</html:option>
+            <html:option value="nl">Nederlands</html:option>
+            <html:option value="pl">Polski</html:option>
+            <html:option value="tr">Türkçe</html:option>
+            <html:option value="vi">Tiếng Việt</html:option>
+            <html:option value="th">ไทย</html:option>
+            <html:option value="id">Bahasa Indonesia</html:option>
+          </html:select>
+          <html:div class="ds-pref-help">翻译侧栏里也可以随时切换。默认“自动检测”即可。</html:div>
+        </html:div>
+      </html:div>
+
+      <html:div class="ds-pref-row">
+        <html:label class="ds-pref-label" for="ds-pref-target-lang">译文语言</html:label>
+        <html:div class="ds-pref-control">
+          <html:select id="ds-pref-target-lang" class="ds-pref-select">
+            <html:option value="zh-CN">简体中文</html:option>
+            <html:option value="zh-TW">繁體中文</html:option>
+            <html:option value="en">English</html:option>
+            <html:option value="ja">日本語</html:option>
+            <html:option value="ko">한국어</html:option>
+            <html:option value="fr">Français</html:option>
+            <html:option value="de">Deutsch</html:option>
+            <html:option value="es">Español</html:option>
+            <html:option value="ru">Русский</html:option>
+            <html:option value="pt">Português</html:option>
+            <html:option value="it">Italiano</html:option>
+            <html:option value="ar">العربية</html:option>
+            <html:option value="nl">Nederlands</html:option>
+            <html:option value="pl">Polski</html:option>
+            <html:option value="tr">Türkçe</html:option>
+            <html:option value="vi">Tiếng Việt</html:option>
+            <html:option value="th">ไทย</html:option>
+            <html:option value="id">Bahasa Indonesia</html:option>
+          </html:select>
+          <html:div class="ds-pref-help">这是文字翻译的默认译文语言。图片解读的解读语言在侧栏“图片解读”页单独选择。</html:div>
+        </html:div>
+      </html:div>
+    </html:section>
+
+    <html:section class="ds-pref-section">
+      <html:h2 class="ds-pref-heading">图片解读</html:h2>
+      <html:div class="ds-pref-help">
+        在 PDF 阅读器顶部工具栏点击图片按钮，或打开侧栏的“图片解读”页后点击“框选图片”，在 PDF 中拖拽框选图表、示意图或照片，松开鼠标后会自动解读。
+        直接使用 Zotero 自带的图片标注工具框选也可以；侧栏打开时，插件会在图片缓存生成后自动解读。
+        也可以在已有图片标注的右键菜单中选择“用 Zoteroread1.3 解读图片”。解读语言和解读重点可以在侧栏的图片解读页单独选择；图片解读固定使用当前支持图片输入的
+        <html:code>deepseek-flash</html:code> 模型。
+      </html:div>
+      <html:label class="ds-pref-check">
+        <html:input id="ds-pref-image-context" type="checkbox" />
+        <html:span>图片解读时附带当前页文字与图注作为上下文</html:span>
+      </html:label>
+      <html:div class="ds-pref-help">
+        开启后，框选图片时会读取当前 PDF 页的文字并随图片一起发送给 DeepSeek，用图注、坐标轴、单位和专有名词来辅助解读；关闭后只发送图片。
+      </html:div>
+    </html:section>
+
+    <html:section class="ds-pref-section">
+      <html:h2 class="ds-pref-heading">文献列表</html:h2>
+      <html:div class="ds-pref-help">
+        文献列表会新增“阅读进度”列，按最后一次阅读页 / PDF 总页数计算；未读 PDF 显示 0%。
+        如果已安装并显示 Ethereal Style 的“影响因子”列，本插件会把内置的 JCR 2025
+        影响因子填入该列。预印本、图书等非期刊文献没有期刊影响因子。
+      </html:div>
+      <html:div class="ds-pref-row">
+        <html:label class="ds-pref-label" for="ds-pref-list-progress-color">进度条颜色</html:label>
+        <html:div class="ds-pref-control">
+          <html:input
+            id="ds-pref-list-progress-color"
+            class="ds-pref-color"
+            type="color"
+          />
+          <html:div class="ds-pref-help">
+            用于文献列表中的“阅读进度”条；保存设置后立即生效。
+          </html:div>
+        </html:div>
+      </html:div>
+    </html:section>
+
+    <html:div class="ds-pref-actions">
+      <html:button id="ds-pref-save" class="ds-pref-button" type="button">保存设置</html:button>
+      <html:button id="ds-pref-test" class="ds-pref-button ds-pref-button-secondary" type="button">测试连接</html:button>
+      <html:span id="ds-pref-status" class="ds-pref-status" role="status" aria-live="polite"></html:span>
+    </html:div>
+
+    <html:div class="ds-pref-privacy">
+      <html:strong>隐私说明：</html:strong>
+      API Key 仅保存在本机 Zotero 首选项中。当你在文献中选中文字或框选图片时，所选文字、图片，以及启用上下文选项时读取的当前页文字，才会发送到你配置的 DeepSeek API 地址；本插件不会上传文献库、阅读记录或 PDF 文件。
+    </html:div>
+  </html:div>
+</vbox>

@@ -1,0 +1,11 @@
+pref("extensions.zotero.deepseek-translate.apiKey", "");
+pref("extensions.zotero.deepseek-translate.baseURL", "https://api.deepseek.com");
+pref("extensions.zotero.deepseek-translate.model", "deepseek-flash");
+pref("extensions.zotero.deepseek-translate.sourceLang", "auto");
+pref("extensions.zotero.deepseek-translate.targetLang", "zh-CN");
+pref("extensions.zotero.deepseek-translate.imageLang", "zh-CN");
+pref("extensions.zotero.deepseek-translate.imageFocus", "overview");
+pref("extensions.zotero.deepseek-translate.imageContext", true);
+pref("extensions.zotero.deepseek-translate.panelWidth", 380);
+pref("extensions.zotero.deepseek-translate.listProgressColor", "#62B6B7");
+pref("extensions.zotero.deepseek-translate.debug", false);

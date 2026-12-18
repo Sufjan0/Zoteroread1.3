@@ -1,0 +1,21 @@
+{
+  "manifest_version": 2,
+  "name": "Zoteroread1.3",
+  "version": "1.3.3",
+  "description": "Zoteroread1.3：融合 Zotero 阅读器界面的右侧 DeepSeek 侧栏，支持划词翻译、图片解读、JCR 期刊影响因子（阅读器侧栏与文献列表）和文献列表阅读进度。",
+  "author": "Local",
+  "homepage_url": "https://api-docs.deepseek.com/",
+  "icons": {
+    "24": "content/icons/icon24.png",
+    "48": "content/icons/icon48.png",
+    "96": "content/icons/icon96.png"
+  },
+  "applications": {
+    "zotero": {
+      "id": "zotero-deepseek-translate@dsh.local",
+      "update_url": "https://example.invalid/zotero-deepseek-translate/update.json",
+      "strict_min_version": "10.0",
+      "strict_max_version": "10.0.*"
+    }
+  }
+}
